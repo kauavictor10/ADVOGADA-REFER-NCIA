@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Respet — Especialista Jurídico</title>
+<style>
+  :root{
+    --bg:#0e0f12; --bg-2:#14161b; --text:#f5f6f8; --muted:#c9ccd3;
+    --gold:#c7a46b; --gold-2:#b89257; --line:#242732; --white:#ffffff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Arial;line-height:1.55}
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+
+  /* Top bar */
+  .topbar{background:#0b0c0f;border-bottom:1px solid #191b22;color:#b8bcc6;font-size:13px}
+  .topbar .row{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:8px 0}
+  .topbar .left,.topbar .right{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  .dot{width:4px;height:4px;background:#666;border-radius:50%}
+
+  /* Header / Nav */
+  header{position:sticky;top:0;z-index:40;background:rgba(14,15,18,.85);backdrop-filter:saturate(120%) blur(10px);border-bottom:1px solid #1c1f28}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+  .brand .logo{width:34px;height:34px;border-radius:10px;background:radial-gradient(120% 120% at 10% 10%, var(--gold) 0%, var(--gold-2) 70%, #7c6a4a 100%);box-shadow:0 10px 22px rgba(199,164,107,.25)}
+  nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+  nav a{color:#cfd3db} nav a:hover{color:#fff}
+  .cta{background:var(--gold);color:#101318;font-weight:800;padding:10px 16px;border-radius:10px}
+  .cta:hover{background:var(--gold-2)}
+  .menu-btn{display:none;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+
+  /* Hero */
+  .hero{position:relative;min-height:72vh;display:grid;place-items:center;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(90deg,rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 45%, rgba(0,0,0,.65) 100%),
+      url('fotoadv.img/foto-advogada.jpg') center/cover no-repeat;
+    transform:scale(1.02)
+  }
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+  .eyebrow{color:var(--gold);letter-spacing:.22em;font-size:12px;text-transform:uppercase;margin-bottom:10px}
+  .title{font-size:clamp(28px,6vw,56px);line-height:1.1;margin:0 0 10px}
+  .subtitle{max-width:56ch;color:#e2e5ec;font-size:clamp(14px,3.8vw,18px)}
+  .btns{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+  .btn{padding:12px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.15);font-weight:700}
+  .btn-primary{background:var(--gold);color:#101318;border:none}
+  .btn-primary:hover{background:var(--gold-2)}
+  .btn-ghost:hover{border-color:rgba(255,255,255,.35)}
+  .play{position:absolute;right:28px;bottom:28px;background:var(--gold);width:64px;height:64px;border-radius:999px;display:grid;place-items:center;color:#101318;font-weight:900;border:3px solid rgba(255,255,255,.6)}
+
+  /* 3 Cards destaque */
+  .features{position:relative;z-index:2;margin-top:-64px}
+  .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .f{padding:22px 20px;background:#d6b987;color:#1a1a1a;border-right:1px solid rgba(0,0,0,.08)}
+  .f:nth-child(2){background:#c7a46b}
+  .f:nth-child(3){background:#b89257;border-right:0}
+  .f h3{margin:6px 0 6px;font-size:18px}
+  .f p{margin:0;color:#2b2b2b}
+  .f .icon{width:28px;height:28px;border:2px solid #2a2418;border-radius:50%;display:grid;place-items:center;font-weight:900}
+
+  /* SOBRE */
+  .about{background:#f8f8f8;color:#222}
+  .about .wrap{max-width:1200px;margin:0 auto;padding:60px 20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .about .imgbox{position:relative}
+  .about .imgbox img{width:100%;border-radius:8px}
+  .about .ribbon{position:absolute;left:-35px;top:30%;background:#c7a46b;color:#fff;padding:8px 12px;font-weight:bold;writing-mode:vertical-rl;transform:rotate(180deg);border-radius:4px 4px 0 0}
+  .about .badge{position:absolute;bottom:-25px;left:20px;background:#fff;padding:20px;border-radius:8px;display:flex;align-items:center;gap:10px;box-shadow:0 4px 15px rgba(0,0,0,.08)}
+  .about .badge .n{font-size:28px;color:#c7a46b;font-weight:bold}
+  .about .badge .t{font-size:14px;line-height:1.3}
+  .about .eyebrow{color:#c7a46b;font-size:14px;text-transform:uppercase;font-weight:bold;margin-bottom:6px}
+  .about h2{font-size:clamp(22px,5vw,32px);margin:0 0 16px}
+  .about p{color:#555;margin:0 0 20px}
+  .about .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+  .about .person{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .about .person img{width:50px;height:50px;border-radius:50%;object-fit:cover}
+  .about .btn{display:inline-flex;align-items:center;justify-content:center;background:#c7a46b;color:#fff;padding:12px 20px;border-radius:6px;font-weight:bold}
+
+  /* Career + Services layouts (mantidos do seu código) */
+  /* ... sem estilos extras pra não alongar ... */
+
+  /* MOBILE */
+  @media (max-width:900px){
+    .container{padding:0 16px}
+    .hero{min-height:64vh}
+    .hero .wrap{grid-template-columns:1fr;gap:18px}
+    .play{right:16px;bottom:16px;width:56px;height:56px}
+    .about .wrap{grid-template-columns:1fr;gap:24px;padding:44px 16px}
+    .about .badge{left:16px;bottom:-18px;padding:16px}
+  }
+  @media (max-width:780px){
+    nav ul{display:none;position:absolute;top:58px;right:16px;left:16px;background:#10131a;border:1px solid #222633;border-radius:12px;padding:12px;flex-direction:column;gap:10px}
+    nav ul.show{display:flex}
+    nav a{padding:10px 12px}
+    .menu-btn{display:block}
+    .topbar .row{flex-direction:column;align-items:flex-start;gap:6px}
+    .topbar .right{display:none}
+    .btns .btn{flex:1 1 160px;text-align:center}
+    .features{margin-top:0}
+    .f-grid{grid-template-columns:1fr}
+    .f{border-right:0;border-bottom:1px solid rgba(0,0,0,.08)}
+    .f:last-child{border-bottom:0}
+    .about .grid{grid-template-columns:1fr}
+  }
+  @media (max-width:440px){
+    .nav{padding:10px 0}
+    .brand span{font-size:16px}
+    .menu-btn{font-size:30px}
+    .hero{min-height:56vh}
+    .eyebrow{font-size:11px}
+    .subtitle{max-width:unset}
+    .play{display:none}
+    .about .ribbon{left:10px;top:10px;writing-mode:horizontal-tb;transform:none;border-radius:4px;padding:6px 10px}
+    .about .badge{position:static;margin-top:10px}
+    .about .btn{display:block;width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOPO -->
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="left">
+          <span>+55 (85) 99999-9999</span><span class="dot"></span>
+          <span>contato@seuescritorio.com</span><span class="dot"></span>
+          <span>Fortaleza - CE</span>
+        </div>
+        <div class="right"><span>f</span><span class="dot"></span><span>in</span><span class="dot"></span><span>p</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true"></div><span>Respet</span>
+      </a>
+      <nav>
+        <button class="menu-btn" aria-label="Abrir menu" onclick="toggleMenu()">☰</button>
+        <ul id="menu">
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#services">Serviços</a></li>
+          <li><a href="#about">Sobre</a></li>
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#testimonials">Depoimentos</a></li>
+          <li><a href="#contact">Contato</a></li>
+          <li><a class="cta" href="https://wa.me/5585XXXXXXX?text=Olá%2C%20gostaria%20de%20conversar" target="_blank" rel="noopener">Fale Conosco →</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <div class="container wrap">
+      <div>
+        <div class="eyebrow">Especialistas Jurídicos</div>
+        <h1 class="title">Atuação jurídica<br>profissional</h1>
+        <p class="subtitle">Soluções jurídicas estratégicas e personalizadas para proteger e impulsionar seu negócio. Experiência sólida em contratos, direito empresarial, LGPD, tributário e contencioso.</p>
+        <div class="btns">
+          <a class="btn btn-primary" href="https://wa.me/5585XXXXXXX?text=Quero%20agendar%20uma%20consulta" target="_blank">Entrar em Contato</a>
+          <a class="btn btn-ghost" href="#services">Saiba mais →</a>
+        </div>
+      </div>
+      <div style="position:relative"><a class="play" href="#" onclick="alert('Abrir vídeo institucional');return false;">►</a></div>
+    </div>
+  </section>
+
+  <!-- 3 CARDS -->
+  <section class="features">
+    <div class="container">
+      <div class="f-grid">
+        <div class="f"><div class="icon">⚖</div><h3>Serviço Profissional</h3><p>Atendimento especializado com foco na excelência e no resultado.</p></div>
+        <div class="f"><div class="icon">✓</div><h3>Resultados Rápidos e Positivos</h3><p>Agilidade e estratégia para garantir as melhores soluções jurídicas.</p></div>
+        <div class="f"><div class="icon">★</div><h3>Especialista Reconhecida</h3><p>Experiência e credibilidade para defender seus interesses.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="imgbox">
+        <img src="fotoadv.img/foto-advogada.jpg" alt="Advogada em seu escritório">
+        <div class="ribbon">+55 (85) 99999-9999</div>
+        <div class="badge"><div class="n">2023+</div><div class="t">Casos<br>de Sucesso</div></div>
+      </div>
+      <div>
+        <div class="eyebrow">Sobre mim</div>
+        <h2>As melhores soluções para questões jurídicas</h2>
+        <p>Com mais de 10 anos de experiência, ofereço assessoria jurídica completa para empresas e pessoas físicas, sempre buscando estratégias personalizadas para garantir resultados rápidos e eficazes.</p>
+        <div class="grid">
+          <div><h4 style="margin:0 0 6px;">Assessoria Jurídica</h4><p style="margin:0;">Acompanhamento completo para prevenir riscos e solucionar problemas.</p></div>
+          <div><h4 style="margin:0 0 6px;">Nossa Missão</h4><p style="margin:0;">Proteger os interesses dos clientes com ética, rapidez e eficiência.</p></div>
+        </div>
+        <div class="person">
+          <img src="fotoadv.img/foto-advogada.jpg" alt="Foto da advogada">
+          <div><div style="font-weight:bold;">Dra. Nome Sobrenome</div><div style="font-size:14px;color:#555;">Advogada, OAB/UF 000000</div></div>
+        </div>
+        <a class="btn" href="#contact">Saiba mais →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIÊNCIA & EDUCAÇÃO -->
+  <section id="career" style="background:#fff;color:#222;padding:60px 20px;">
+    <div style="max-width:1200px;margin:0 auto;">
+      <h2 style="font-size:32px;margin-bottom:40px;text-align:center;">Minha trajetória profissional e acadêmica</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <h3 style="margin-bottom:20px;">Experiência</h3>
+          <div style="margin-bottom:30px;"><div style="background:#c7a46b;color:#fff;padding:6px 10px;font-size:14px;font-weight:bold;display:inline-block;border-radius:4px;">2014 - Atual</div><h4 style="margin:10px 0 4px;">Diretora - Kyros & Co</h4><p style="margin:0;color:#555;">Responsável pela liderança estratégica e gestão de casos complexos, atuando em direito empresarial e contratos de alto valor.</p></div>
+          <div style="margin-bottom:30px;"><div style="background:#c7a46b;color:#fff;padding:6px 10px;font-size:14px;font-weight:bold;display:inline-block;border-radius:4px;">2010 - 2014</div><h4 style="margin:10px 0 4px;">Advogada Sênior - Morgan Law Firm</h4><p style="margin:0;color:#555;">Atuação em contencioso cível estratégico, com foco em prevenção de litígios e acordos favoráveis.</p></div>
+          <div><div style="background:#c7a46b;color:#fff;padding:6px 10px;font-size:14px;font-weight:bold;display:inline-block;border-radius:4px;">2008 - 2010</div><h4 style="margin:10px 0 4px;">Advogada Júnior - Smith Law Firm</h4><p style="margin:0;color:#555;">Apoio jurídico em casos de direito de família, contratos e pequenas empresas.</p></div>
+        </div>
+        <div>
+          <h3 style="margin-bottom:20px;">Educação</h3>
+          <div style="margin-bottom:30px;"><div style="background:#c7a46b;color:#fff;padding:6px 10px;font-size:14px;font-weight:bold;display:inline-block;border-radius:4px;">2008 - 2010</div><h4 style="margin:10px 0 4px;">Mestrado em Direito</h4><p style="margin:0;color:#555;">Universidade XYZ — Especialização em Direito Empresarial e Contratos.</p></div>
+          <div><div style="background:#c7a46b;color:#fff;padding:6px 10px;font-size:14px;font-weight:bold;display:inline-block;border-radius:4px;">2006 - 2008</div><h4 style="margin:10px 0 4px;">Bacharelado em Direito</h4><p style="margin:0;color:#555;">Universidade ABC — Formação jurídica com foco em áreas cível e empresarial.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS -->
+  <section id="services" style="background:#f8f8f8;color:#222;padding:60px 20px;">
+    <div style="max-width:1200px;margin:0 auto;text-align:center;">
+      <div style="color:#c7a46b;font-size:14px;text-transform:uppercase;font-weight:bold;margin-bottom:6px;">Serviços</div>
+      <h2 style="font-size:28px;margin-bottom:40px;">Estamos prontos para defender seus direitos com experiência</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
+        <div style="background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#c7a46b;margin-bottom:10px;">👨‍👩‍👧</div><h3 style="margin:0 0 10px;">Direito de Família</h3><p style="color:#555;">Atuação em divórcios, guarda, pensão alimentícia e mediação de conflitos familiares.</p></div>
+        <div style="background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#c7a46b;margin-bottom:10px;">⚖</div><h3 style="margin:0 0 10px;">Direito Civil</h3><p style="color:#555;">Defesa de direitos, indenizações e resolução de litígios civis de forma estratégica.</p></div>
+        <div style="background:#c7a46b;color:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#fff;margin-bottom:10px;">⚔</div><h3 style="margin:0 0 10px;">Direito Criminal</h3><p>Defesa e acompanhamento em processos criminais, garantindo seus direitos em todas as fases.</p><a href="#contact" style="display:inline-block;margin-top:12px;background:#fff;color:#c7a46b;padding:8px 14px;border-radius:4px;font-weight:bold;">Saiba mais →</a></div>
+        <div style="background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#c7a46b;margin-bottom:10px;">🎓</div><h3 style="margin:0 0 10px;">Direito Educacional</h3><p style="color:#555;">Atuação em questões jurídicas no setor educacional, defesa de instituições e alunos.</p></div>
+        <div style="background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#c7a46b;margin-bottom:10px;">📄</div><h3 style="margin:0 0 10px;">Sucessões</h3><p style="color:#555;">Planejamento sucessório e inventários, garantindo segurança jurídica para herdeiros.</p></div>
+        <div style="background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.05);"><div style="font-size:32px;color:#c7a46b;margin-bottom:10px;">🏠</div><h3 style="margin:0 0 10px;">Direito Imobiliário</h3><p style="color:#555;">Assessoria em compra, venda, locação e regularização de imóveis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- (pode seguir com Depoimentos e Contato aqui) -->
+
+  <script>
+    function toggleMenu(){ document.getElementById('menu').classList.toggle('show'); }
+  </script>
+</body>
+</html>
+
